@@ -1,405 +1,113 @@
 <!DOCTYPE html><html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>נוכחות שיעור — אפליקציה מקומית</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>נוכחות — אפליקציה</title>
   <style>
-    :root{
-      --bg:#0f1115;           /* background */
-      --panel:#151922;        /* panels/cards */
-      --muted:#a3b1c6;        /* secondary text */
-      --text:#e6edf3;         /* main text */
-      --accent:#6aa9ff;       /* primary accent */
-      --accent-2:#77dd77;     /* success */
-      --accent-3:#ffb86b;     /* warning */
-      --accent-4:#ff6b6b;     /* danger */
-      --border:#222838;       /* borders */
-      --input:#0c0f14;        /* input bg */
-      --shadow: 0 10px 25px rgba(0,0,0,.35);
-      --radius: 18px;
-    }
-    *{ box-sizing:border-box; }
-    html, body{ height:100%; }
-    body{
-      margin:0; background:linear-gradient(180deg, #0e1014, #0b0d11 300px) fixed; color:var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      line-height:1.45;
-    }
-    .wrap{ max-width:1100px; margin:24px auto 56px; padding:0 16px; }
-    header{
-      display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:18px;
-    }
-    .title{ font-size: clamp(20px, 2.3vw, 30px); font-weight:800; letter-spacing:.2px; }
-    .subtitle{ color:var(--muted); font-size:14px; }.grid{ display:grid; grid-template-columns: 1fr; gap:16px; }
-@media (min-width: 920px){ .grid{ grid-template-columns: 380px 1fr; } }
-
-.card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
-.card h3{ margin:0; padding:14px 16px; border-bottom:1px solid var(--border); font-size:16px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); }
-.card .content{ padding:14px; }
-
-textarea, select, input[type="text"]{
-  width:100%; background:var(--input); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:10px 12px; outline:none; font-size:14px;
-}
-textarea{ min-height:160px; resize:vertical; }
-
-.row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-
-.btn{
-  appearance:none; border:none; border-radius:12px; padding:10px 14px; cursor:pointer; font-weight:700; font-size:14px;
-  background: #1c2333; color: var(--text); border:1px solid var(--border); transition: transform .05s ease, filter .2s ease, background .2s ease;
-}
-.btn:hover{ filter:brightness(1.1); }
-.btn:active{ transform: translateY(1px); }
-.btn.primary{ background: linear-gradient(180deg, #1c2a4d, #162443); border-color:#22314f; }
-.btn.success{ background: linear-gradient(180deg, #1a3b2b, #0f2d20); border-color:#1f5a41; }
-.btn.warn{ background: linear-gradient(180deg, #3e341a, #2a220f); border-color:#5b4a1f; }
-.btn.danger{ background: linear-gradient(180deg, #3d1f1f, #2a1515); border-color:#5a2a2a; }
-.btn.ghost{ background: transparent; }
-
-table{ width:100%; border-collapse:collapse; }
-th, td{ padding:12px 10px; border-bottom:1px dashed var(--border); font-size:14px; vertical-align:middle; }
-th{ color:var(--muted); font-weight:700; text-align:right; position:sticky; top:0; background:var(--panel); z-index:1; }
-tbody tr:hover{ background:rgba(255,255,255,.02); }
-
-.tag{ padding:4px 8px; border-radius:999px; border:1px solid var(--border); font-size:12px; display:inline-flex; align-items:center; gap:6px; }
-.tag .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
-.dot.present{ background:var(--accent-2); }
-.dot.absent{ background:var(--accent-4); }
-.dot.late{ background:var(--accent-3); }
-.dot.unknown{ background:#7b8da0; }
-
-.footer{
-  margin-top:8px; color:var(--muted); font-size:12px;
-}
-
-.toast{ position:fixed; inset-inline:0; bottom:18px; display:flex; justify-content:center; pointer-events:none; }
-.toast .box{ pointer-events:auto; background:#0d111a; border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:12px; box-shadow:var(--shadow); }
-
-.pill-select{ display:flex; gap:6px; flex-wrap:wrap; }
-.pill{
-  padding:6px 10px; font-size:12px; border-radius:999px; border:1px solid var(--border); background:var(--input); cursor:pointer; user-select:none;
-}
-.pill.active{ outline:2px solid var(--accent); }
-
-.summary-area{ width:100%; min-height:140px; background:var(--input); border:1px solid var(--border); border-radius:12px; color:var(--text); padding:10px; white-space:pre-wrap; }
-
-.muted{ color:var(--muted); }
-.small{ font-size:12px; }
-
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:sans-serif;background:#0f1115;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;}
+    header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#151922;}
+    header .title{font-size:clamp(16px,4vw,20px);font-weight:bold;}
+    .menu-btn{cursor:pointer;width:28px;height:20px;display:flex;flex-direction:column;justify-content:space-between;}
+    .menu-btn span{display:block;height:3px;background:#e6edf3;border-radius:2px;}
+    nav{position:fixed;top:0;right:-70%;width:70%;max-width:260px;height:100%;background:#151922;transition:.3s;padding:20px;z-index:10;}
+    nav.active{right:0;}
+    nav a{display:block;color:#e6edf3;padding:12px 0;text-decoration:none;font-size:clamp(14px,4vw,18px);}
+    main{flex:1;display:flex;flex-direction:column;}
+    .page{display:none;padding:16px;flex:1;overflow:auto;}
+    .page.active{display:block;}
+    textarea,input{width:100%;padding:10px;background:#0c0f14;color:#e6edf3;border:1px solid #222838;border-radius:6px;font-size:clamp(14px,3vw,16px);}
+    button{padding:10px 14px;border:none;border-radius:6px;background:#1c2333;color:#fff;cursor:pointer;font-size:clamp(14px,3vw,16px);margin-top:8px;}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:clamp(12px,3vw,15px);}
+    th,td{border:1px solid #222838;padding:8px;text-align:right;word-break:break-word;}
+    .summary{white-space:pre-wrap;background:#0c0f14;border:1px solid #222838;border-radius:6px;padding:10px;min-height:120px;font-size:clamp(14px,3vw,16px);}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="title">נוכחות לשיעור</div>
-        <div class="subtitle">אפליקציה מקומית (LocalStorage) — נושא כהה</div>
-      </div>
-      <div class="row">
-        <button class="btn ghost" id="btn-export">ייצוא גיבוי</button>
-        <button class="btn ghost" id="btn-import">ייבוא גיבוי</button>
-        <button class="btn danger" id="btn-clear-all" title="נקה את כל הנתונים המקומיים">איפוס הכל</button>
-      </div>
-    </header><div class="grid">
-  <!-- Students input -->
-  <section class="card">
-    <h3>רשימת תלמידים</h3>
-    <div class="content">
-      <label for="students-input" class="muted small">הדביקו שמות, כל שורה שם אחד (או מופרדים בפסיקים). ניתן לעדכן בכל עת.</label>
-      <textarea id="students-input" placeholder="לדוגמה:\nסלבה\nאנדריי\nניקיטה\nאלינה"></textarea>
-      <div class="row" style="margin-top:10px;">
-        <button class="btn primary" id="btn-apply">הוסף/עדכן תלמידים</button>
-        <button class="btn" id="btn-reset-status">סמן לכולם: לא ידוע</button>
-      </div>
-      <div class="footer">נשמר אוטומטית בדפדפן שלכם (ללא שרת).</div>
+  <header>
+    <div class="title">נוכחות</div>
+    <div class="menu-btn" id="menuBtn">
+      <span></span><span></span><span></span>
     </div>
-  </section>
-
-  <!-- Table -->
-  <section class="card" style="min-height:320px;">
-    <h3>טבלת נוכחות</h3>
-    <div class="content">
-      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <div class="muted small">שמרו את הסטטוס לכל תלמיד. כל שינוי נשמר מיידית.</div>
-        <div class="row">
-          <button class="btn" id="btn-sort-alpha" title="מיון לפי א"">מיון לפי שם</button>
-          <button class="btn" id="btn-sort-custom" title="החזרת סדר מקורי">סדר מקורי</button>
-        </div>
-      </div>
-      <div style="max-height: 420px; overflow:auto; border:1px solid var(--border); border-radius:12px;">
-        <table id="students-table">
-          <thead>
-            <tr>
-              <th style="width:56px; text-align:center;">#</th>
-              <th>שם</th>
-              <th style="width:320px;">סטטוס</th>
-              <th style="width:80px; text-align:center;">מחק</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- Summary -->
-<section class="card" style="margin-top:16px;">
-  <h3>סיכום טקסטואלי</h3>
-  <div class="content">
-    <div class="row" style="margin-bottom:8px; gap:8px;">
-      <button class="btn success" id="btn-generate">צור סיכום</button>
-      <button class="btn" id="btn-copy">העתק סיכום</button>
-    </div>
-    <div id="summary" class="summary-area" placeholder></div>
-    <div class="footer">הטקסט מתאים להדבקה בוואטסאפ/אימייל. רק קטגוריות עם פריטים יוצגו.</div>
+  </header>
+  <nav id="sideMenu">
+    <a href="#" data-page="setup">תלמידים</a>
+    <a href="#" data-page="mark">סימון</a>
+    <a href="#" data-page="answer">תשובה</a>
+  </nav>  <main>
+    <section id="setup" class="page">
+      <h3>תלמידים</h3>
+      <textarea id="studentsInput" placeholder="שם בכל שורה"></textarea>
+      <button id="saveStudents">שמור</button>
+    </section><section id="mark" class="page active">
+  <h3>סימון נוכחות</h3>
+  <div style="overflow-x:auto;">
+    <table id="studentsTable">
+      <thead><tr><th>#</th><th>שם</th><th>סטטוס</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
+  <button id="toAnswer">צור תשובה</button>
 </section>
 
-  </div>  <div class="toast" id="toast" style="display:none;">
-    <div class="box" id="toast-msg">הועתק ללוח</div>
-  </div>  <script>
-    const STORAGE_KEY = 'attendance-students-v1';
-    const ORDER_KEY = 'attendance-order-v1';
+<section id="answer" class="page">
+  <h3>תשובה</h3>
+  <div id="summary" class="summary"></div>
+  <button id="copyAnswer">העתק</button>
+</section>
 
-    const Status = {
-      PRESENT: 'present',
-      ABSENT: 'absent',
-      LATE: 'late',
-      UNKNOWN: 'unknown'
-    };
+  </main>  <script>
+    const STORAGE_KEY = 'students-v2';
+    let students = [];
 
-    const StatusLabels = {
-      [Status.PRESENT]: { label: 'הגיע/ה', dot: 'present', hint: 'הגיע/ה לשיעור' },
-      [Status.ABSENT]:  { label: 'לא הגיע/ה', dot: 'absent', hint: 'לא הגיע/ה לשיעור' },
-      [Status.LATE]:    { label: 'איחר/ה', dot: 'late', hint: 'איחור' },
-      [Status.UNKNOWN]: { label: 'לא ידוע', dot: 'unknown', hint: 'טרם נקבע' }
-    };
+    const menuBtn=document.getElementById('menuBtn');
+    const sideMenu=document.getElementById('sideMenu');
+    menuBtn.addEventListener('click',()=>{sideMenu.classList.toggle('active');});
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault();showPage(a.dataset.page);sideMenu.classList.remove('active');}));
 
-    let students = []; // [{id, name, status, index}]
-    let originalOrder = [];
+    function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
-    function uid(){ return 'id-' + Math.random().toString(36).slice(2,9); }
+    function load(){students=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}
+    function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(students));}
 
-    function load(){
-      try{
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const ord = localStorage.getItem(ORDER_KEY);
-        students = raw ? JSON.parse(raw) : [];
-        originalOrder = ord ? JSON.parse(ord) : students.map(s=>s.id);
-      }catch(e){ students = []; originalOrder = []; }
-    }
-    function persist(){
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-      if(!originalOrder || originalOrder.length!==students.length){
-        originalOrder = students.map(s=>s.id);
-      }
-      localStorage.setItem(ORDER_KEY, JSON.stringify(originalOrder));
-    }
-
-    function parseNames(input){
-      return Array.from(new Set(
-        input.split(/\n|,|;|\t/).map(s=>s.trim()).filter(Boolean)
-      ));
-    }
-
-    function mergeStudents(newNames){
-      const byName = new Map(students.map(s=>[s.name, s]));
-      const result = [];
-      newNames.forEach((name)=>{
-        if(byName.has(name)){
-          result.push(byName.get(name));
-        }else{
-          const obj = { id: uid(), name, status: Status.UNKNOWN };
-          result.push(obj);
-          originalOrder.push(obj.id);
-        }
-      });
-      students = result; // keep only names provided now
-      persist();
-      render();
-      fillTextarea();
-    }
-
-    function removeStudent(id){
-      students = students.filter(s=>s.id!==id);
-      originalOrder = originalOrder.filter(x=>x!==id);
-      persist();
-      render();
-      fillTextarea();
-    }
-
-    function setAllUnknown(){
-      students = students.map(s=>({ ...s, status: Status.UNKNOWN }));
-      persist();
-      render();
-    }
-
-    function render(sortMode){
-      const tbody = document.getElementById('tbody');
-      tbody.innerHTML = '';
-      let list = [...students];
-      if(sortMode==='alpha'){
-        list.sort((a,b)=>a.name.localeCompare(b.name, 'he'));
-      }else if(sortMode==='original'){
-        const order = new Map(originalOrder.map((id,i)=>[id,i]));
-        list.sort((a,b)=> (order.get(a.id)||0) - (order.get(b.id)||0));
-      }
-
-      list.forEach((s, idx)=>{
-        const tr = document.createElement('tr');
-
-        const tdIndex = document.createElement('td');
-        tdIndex.style.textAlign='center';
-        tdIndex.textContent = idx+1;
-
-        const tdName = document.createElement('td');
-        tdName.textContent = s.name;
-
-        const tdStatus = document.createElement('td');
-        const group = document.createElement('div');
-        group.className = 'pill-select';
-        [Status.PRESENT, Status.ABSENT, Status.LATE, Status.UNKNOWN].forEach((st)=>{
-          const pill = document.createElement('button');
-          pill.className = 'pill' + (s.status===st? ' active':'' );
-          pill.title = StatusLabels[st].hint;
-          pill.setAttribute('aria-label', StatusLabels[st].label);
-          pill.innerHTML = `<span class="tag"><span class="dot ${StatusLabels[st].dot}"></span>${StatusLabels[st].label}</span>`;
-          pill.addEventListener('click', ()=>{
-            s.status = st; persist(); render(sortMode);
-          });
-          group.appendChild(pill);
+    function renderTable(){
+      const tbody=document.querySelector('#studentsTable tbody');
+      tbody.innerHTML='';
+      students.forEach((s,i)=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${i+1}</td><td>${s.name}</td>`;
+        const td=document.createElement('td');
+        const btn=document.createElement('button');
+        btn.textContent=s.status==='present'?'הגיע':'לא הגיע';
+        btn.addEventListener('click',()=>{
+          s.status=s.status==='present'?'absent':'present';
+          save();renderTable();
         });
-        tdStatus.appendChild(group);
-
-        const tdDel = document.createElement('td');
-        tdDel.style.textAlign='center';
-        const delBtn = document.createElement('button');
-        delBtn.className='btn danger';
-        delBtn.textContent='מחק';
-        delBtn.addEventListener('click', ()=>{
-          if(confirm(`למחוק את "${s.name}"?`)) removeStudent(s.id);
-        });
-        tdDel.appendChild(delBtn);
-
-        tr.appendChild(tdIndex);
-        tr.appendChild(tdName);
-        tr.appendChild(tdStatus);
-        tr.appendChild(tdDel);
-        tbody.appendChild(tr);
+        td.appendChild(btn);tr.appendChild(td);tbody.appendChild(tr);
       });
     }
 
-    function fillTextarea(){
-      const ta = document.getElementById('students-input');
-      ta.value = students.map(s=>s.name).join('\n');
-    }
-
-    function buildSummary(){
-      const cats = {
-        present: students.filter(s=>s.status===Status.PRESENT).map(s=>s.name),
-        absent: students.filter(s=>s.status===Status.ABSENT).map(s=>s.name),
-        late: students.filter(s=>s.status===Status.LATE).map(s=>s.name),
-        unknown: students.filter(s=>s.status===Status.UNKNOWN).map(s=>s.name)
-      };
-      const blocks = [];
-      const make = (title, arr)=>{
-        if(!arr.length) return;
-        const lines = arr.map((n,i)=> `${i+1}. ${n}`).join('\n');
-        blocks.push(`${title}:\n${lines}`);
-      };
-      make('הגיעו לשיעור', cats.present);
-      make('לא הגיעו לשיעור', cats.absent);
-      make('איחרו', cats.late);
-      make('לא ידוע', cats.unknown);
-      return blocks.join('\n---\n');
-    }
-
-    function showSummary(){
-      const box = document.getElementById('summary');
-      const text = buildSummary();
-      box.textContent = text || 'אין נתונים להצגה.';
-    }
-
-    async function copySummary(){
-      const text = document.getElementById('summary').textContent.trim();
-      if(!text) return;
-      try{
-        await navigator.clipboard.writeText(text);
-        toast('הטקסט הועתק ללוח');
-      }catch(e){
-        // Fallback: select range
-        const sel = window.getSelection();
-        const range = document.createRange();
-        const node = document.getElementById('summary');
-        range.selectNodeContents(node); sel.removeAllRanges(); sel.addRange(range);
-        toast('בחרנו את הטקסט — הקישו Ctrl/Cmd+C');
-      }
-    }
-
-    function toast(msg){
-      const el = document.getElementById('toast');
-      const m = document.getElementById('toast-msg');
-      m.textContent = msg; el.style.display='flex';
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(()=>{ el.style.display='none'; }, 1800);
-    }
-
-    function exportBackup(){
-      const payload = { students, originalOrder, version: 1, exportedAt: new Date().toISOString() };
-      const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'attendance_backup.json'; a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackup(){
-      const inp = document.createElement('input');
-      inp.type='file'; inp.accept='.json,application/json';
-      inp.onchange = () => {
-        const file = inp.files[0];
-        if(!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try{
-            const data = JSON.parse(reader.result);
-            if(Array.isArray(data.students)){
-              students = data.students;
-              originalOrder = data.originalOrder || students.map(s=>s.id);
-              persist(); render('original'); fillTextarea(); toast('ייבוא הושלם');
-            } else throw new Error('קובץ לא תקין');
-          }catch(e){ alert('אירעה שגיאה בקריאת הקובץ'); }
-        };
-        reader.readAsText(file);
-      };
-      inp.click();
-    }
-
-    // Event listeners
-    document.getElementById('btn-apply').addEventListener('click', ()=>{
-      const names = parseNames(document.getElementById('students-input').value);
-      mergeStudents(names);
-      toast('הרשימה עודכנה');
+    document.getElementById('saveStudents').addEventListener('click',()=>{
+      const names=document.getElementById('studentsInput').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
+      students=names.map(n=>({name:n,status:'present'}));
+      save();renderTable();
     });
-    document.getElementById('btn-reset-status').addEventListener('click', ()=>{ setAllUnknown(); toast('סטטוס עודכן ל"לא ידוע"'); });
-    document.getElementById('btn-generate').addEventListener('click', ()=>{ showSummary(); });
-    document.getElementById('btn-copy').addEventListener('click', ()=>{ copySummary(); });
-    document.getElementById('btn-clear-all').addEventListener('click', ()=>{
-      if(confirm('לאפס את כל הנתונים?')){
-        students=[]; originalOrder=[]; persist(); render(); fillTextarea(); document.getElementById('summary').textContent='';
-        toast('נמחק בהצלחה');
-      }
-    });
-    document.getElementById('btn-sort-alpha').addEventListener('click', ()=> render('alpha'));
-    document.getElementById('btn-sort-custom').addEventListener('click', ()=> render('original'));
-    document.getElementById('btn-export').addEventListener('click', exportBackup);
-    document.getElementById('btn-import').addEventListener('click', importBackup);
 
-    // Init
-    load();
-    persist();
-    render('original');
-    fillTextarea();
+    document.getElementById('toAnswer').addEventListener('click',()=>{
+      const present=students.filter(s=>s.status==='present').map(s=>s.name);
+      const absent=students.filter(s=>s.status==='absent').map(s=>s.name);
+      let txt='';
+      if(present.length){txt+='הגיעו לשיעור:\n'+present.map((n,i)=>`${i+1}. ${n}`).join('\n')+'\n---\n';}
+      if(absent.length){txt+='לא הגיעו לשיעור:\n'+absent.map((n,i)=>`${i+1}. ${n}`).join('\n');}
+      document.getElementById('summary').textContent=txt;
+      showPage('answer');
+    });
+
+    document.getElementById('copyAnswer').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(document.getElementById('summary').textContent);alert('הועתק');}catch(e){alert('שגיאה');}
+    });
+
+    load();renderTable();
   </script></body>
 </html>
