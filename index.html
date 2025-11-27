@@ -1,113 +1,268 @@
-<!DOCTYPE html><html lang="he" dir="rtl">
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>נוכחות — אפליקציה</title>
-  <style>
-    *{box-sizing:border-box;}
-    body{margin:0;font-family:sans-serif;background:#0f1115;color:#e6edf3;min-height:100vh;display:flex;flex-direction:column;}
-    header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#151922;}
-    header .title{font-size:clamp(16px,4vw,20px);font-weight:bold;}
-    .menu-btn{cursor:pointer;width:28px;height:20px;display:flex;flex-direction:column;justify-content:space-between;}
-    .menu-btn span{display:block;height:3px;background:#e6edf3;border-radius:2px;}
-    nav{position:fixed;top:0;right:-70%;width:70%;max-width:260px;height:100%;background:#151922;transition:.3s;padding:20px;z-index:10;}
-    nav.active{right:0;}
-    nav a{display:block;color:#e6edf3;padding:12px 0;text-decoration:none;font-size:clamp(14px,4vw,18px);}
-    main{flex:1;display:flex;flex-direction:column;}
-    .page{display:none;padding:16px;flex:1;overflow:auto;}
-    .page.active{display:block;}
-    textarea,input{width:100%;padding:10px;background:#0c0f14;color:#e6edf3;border:1px solid #222838;border-radius:6px;font-size:clamp(14px,3vw,16px);}
-    button{padding:10px 14px;border:none;border-radius:6px;background:#1c2333;color:#fff;cursor:pointer;font-size:clamp(14px,3vw,16px);margin-top:8px;}
-    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:clamp(12px,3vw,15px);}
-    th,td{border:1px solid #222838;padding:8px;text-align:right;word-break:break-word;}
-    .summary{white-space:pre-wrap;background:#0c0f14;border:1px solid #222838;border-radius:6px;padding:10px;min-height:120px;font-size:clamp(14px,3vw,16px);}
-  </style>
+    <meta charset="UTF-8">
+    <title>מערכת רישום נוכחות</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        #search-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+            text-align: right;
+        }
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            list-style: none;
+        }
+        .student-item:last-child {
+            border-bottom: none;
+        }
+        .student-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-grow: 1;
+        }
+        .status-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+        .present {
+            background-color: #e6ffe6;
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+        .absent {
+            background-color: #ffe6e6;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #output-report {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-size: 1.0em;
+            line-height: 1.6;
+        }
+        #copy-status {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="title">נוכחות</div>
-    <div class="menu-btn" id="menuBtn">
-      <span></span><span></span><span></span>
-    </div>
-  </header>
-  <nav id="sideMenu">
-    <a href="#" data-page="setup">תלמידים</a>
-    <a href="#" data-page="mark">סימון</a>
-    <a href="#" data-page="answer">תשובה</a>
-  </nav>  <main>
-    <section id="setup" class="page">
-      <h3>תלמידים</h3>
-      <textarea id="studentsInput" placeholder="שם בכל שורה"></textarea>
-      <button id="saveStudents">שמור</button>
-    </section><section id="mark" class="page active">
-  <h3>סימון נוכחות</h3>
-  <div style="overflow-x:auto;">
-    <table id="studentsTable">
-      <thead><tr><th>#</th><th>שם</th><th>סטטוס</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <button id="toAnswer">צור תשובה</button>
-</section>
 
-<section id="answer" class="page">
-  <h3>תשובה</h3>
-  <div id="summary" class="summary"></div>
-  <button id="copyAnswer">העתק</button>
-</section>
+<div class="container">
+    <h2>דוח נוכחות יומי</h2>
+    
+    <input type="text" id="search-input" onkeyup="filterStudents()" placeholder="חפש תלמיד...">
 
-  </main>  <script>
-    const STORAGE_KEY = 'students-v2';
-    let students = [];
+    <ul id="student-list">
+        </ul>
 
-    const menuBtn=document.getElementById('menuBtn');
-    const sideMenu=document.getElementById('sideMenu');
-    menuBtn.addEventListener('click',()=>{sideMenu.classList.toggle('active');});
-    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
-      e.preventDefault();showPage(a.dataset.page);sideMenu.classList.remove('active');}));
+    <button onclick="generateReport()">
+        צור דוח נוכחות והעתק
+    </button>
+    <div id="copy-status"></div>
 
-    function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+    <div id="output-report">
+        </div>
 
-    function load(){students=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}
-    function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(students));}
+</div>
 
-    function renderTable(){
-      const tbody=document.querySelector('#studentsTable tbody');
-      tbody.innerHTML='';
-      students.forEach((s,i)=>{
-        const tr=document.createElement('tr');
-        tr.innerHTML=`<td>${i+1}</td><td>${s.name}</td>`;
-        const td=document.createElement('td');
-        const btn=document.createElement('button');
-        btn.textContent=s.status==='present'?'הגיע':'לא הגיע';
-        btn.addEventListener('click',()=>{
-          s.status=s.status==='present'?'absent':'present';
-          save();renderTable();
-        });
-        td.appendChild(btn);tr.appendChild(td);tbody.appendChild(tr);
-      });
+<script>
+    // Список детей
+    const students = [
+        "אברהם שי שמואל", "אידן עמית", "איזגילוב מנחם", "בורנשוב סווטוסלב",
+        "בזילבסקי שלי", "בלגובין בני", "בן שושן הראל", "בסין בנימין",
+        "ברנשטיין עומר", "גורליק ליאור בן", "גריגורוביץ אמילי", "דיאמנט דיאנה",
+        "דנינו אמור", "חורי קיאן", "ח'טיב ביסאן", "יאלאו אלבתאל",
+        "יעקובוביץ איתי", "כחלון נועם", "מרעי דימא", "משולם רועי",
+        "נגרילו לוי טיאגו ג'ייסו", "ניניו מיקי חיים", "סולודקין דן", "סמואל אמילי",
+        "פפר יניב", "צוקרמן נויה", "צפאני יואב", "קושניר אברהם",
+        "קיס מוחמד", "קסאי עמית", "קרטר גלי", "רוזנס יהלי פאניה",
+        "שטרסמן אדם", "שניידר עמית מיכאל", "שפילר דויד", "תום פרח ישראל"
+    ];
+
+    const listElement = document.getElementById('student-list');
+    const today = new Date().toLocaleDateString('he-IL');
+    const REPORT_COUNT_KEY = 'nekotexs_report_count'; // Ключ для LocalStorage
+
+    // Функция получения текущего номера отчета
+    function getReportCount() {
+        const count = localStorage.getItem(REPORT_COUNT_KEY);
+        // Возвращает число, или 0, если ключ не найден
+        return parseInt(count) || 0; 
     }
 
-    document.getElementById('saveStudents').addEventListener('click',()=>{
-      const names=document.getElementById('studentsInput').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
-      students=names.map(n=>({name:n,status:'present'}));
-      save();renderTable();
-    });
+    // 1. Инициализация списка с дефолтным статусом "Пришел"
+    function initializeList() {
+        listElement.innerHTML = '';
+        students.forEach((name, index) => {
+            const item = document.createElement('li');
+            item.className = 'student-item';
+            item.setAttribute('data-name', name);
+            
+            item.innerHTML = `
+                <span class="student-name">${name}</span>
+                <span class="status-btn present" onclick="toggleStatus(this)" data-status="present">✅ הגיע</span>
+            `;
+            listElement.appendChild(item);
+        });
+    }
 
-    document.getElementById('toAnswer').addEventListener('click',()=>{
-      const present=students.filter(s=>s.status==='present').map(s=>s.name);
-      const absent=students.filter(s=>s.status==='absent').map(s=>s.name);
-      let txt='';
-      if(present.length){txt+='הגיעו לשיעור:\n'+present.map((n,i)=>`${i+1}. ${n}`).join('\n')+'\n---\n';}
-      if(absent.length){txt+='לא הגיעו לשיעור:\n'+absent.map((n,i)=>`${i+1}. ${n}`).join('\n');}
-      document.getElementById('summary').textContent=txt;
-      showPage('answer');
-    });
+    // 2. Функция переключения статуса
+    function toggleStatus(element) {
+        const currentStatus = element.getAttribute('data-status');
+        if (currentStatus === 'present') {
+            element.setAttribute('data-status', 'absent');
+            element.innerText = '❌ לא הגיע';
+            element.classList.remove('present');
+            element.classList.add('absent');
+        } else {
+            element.setAttribute('data-status', 'present');
+            element.innerText = '✅ הגיע';
+            element.classList.remove('absent');
+            element.classList.add('present');
+        }
+    }
 
-    document.getElementById('copyAnswer').addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(document.getElementById('summary').textContent);alert('הועתק');}catch(e){alert('שגיאה');}
-    });
+    // 3. Функция поиска/фильтрации
+    function filterStudents() {
+        const input = document.getElementById('search-input');
+        const filter = input.value.toUpperCase();
+        const items = listElement.getElementsByTagName('li');
 
-    load();renderTable();
-  </script></body>
+        for (let i = 0; i < items.length; i++) {
+            const name = items[i].getAttribute('data-name');
+            if (name.toUpperCase().indexOf(filter) > -1) {
+                items[i].style.display = 'flex';
+            } else {
+                items[i].style.display = 'none';
+            }
+        }
+    }
+
+    // 4. Генерация отчета и сброс
+    function generateReport() {
+        const present = [];
+        const absent = [];
+        const studentItems = listElement.querySelectorAll('.student-item');
+
+        // Получение и увеличение номера отчета
+        let reportNum = getReportCount() + 1;
+        localStorage.setItem(REPORT_COUNT_KEY, reportNum);
+        
+        // Сбор данных
+        studentItems.forEach(item => {
+            const name = item.querySelector('.student-name').innerText;
+            const statusElement = item.querySelector('.status-btn');
+            const status = statusElement.getAttribute('data-status');
+
+            if (status === 'present') {
+                present.push(name);
+            } else if (status === 'absent') {
+                absent.push(name);
+            }
+        });
+
+        // Форматирование отчета (добавлена строка с номером отчета)
+        let report = `
+**דו"ח מס' ${reportNum}**
+**תאריך: ${today}**
+כמות הגיעו: ${present.length}
+כמות לא הגיעו: ${absent.length}
+
+✅ הגיעו:
+${present.join('\n')}
+
+❌ לא הגיעו:
+${absent.join('\n')}
+`;
+        
+        // Вывод на экран
+        document.getElementById('output-report').innerText = report.trim();
+
+        // Копирование в буфер обмена
+        navigator.clipboard.writeText(report.trim())
+            .then(() => {
+                const statusDiv = document.getElementById('copy-status');
+                statusDiv.innerText = `דו"ח מס' ${reportNum} הועתק בהצלחה!`;
+                // Сброс статуса на "Пришел"
+                resetStatuses();
+                setTimeout(() => { statusDiv.innerText = ''; }, 3000);
+            })
+            .catch(err => {
+                document.getElementById('copy-status').innerText = 'שגיאת העתקה: ' + err;
+            });
+    }
+
+    // 5. Функция сброса всех статусов на "Пришел"
+    function resetStatuses() {
+        const statusButtons = document.querySelectorAll('.status-btn');
+        statusButtons.forEach(btn => {
+            btn.setAttribute('data-status', 'present');
+            btn.innerText = '✅ הגיע';
+            btn.classList.remove('absent');
+            btn.classList.add('present');
+        });
+        filterStudents(); // Показать всех студентов после сброса (если был активен поиск)
+    }
+
+    // Запуск инициализации списка при загрузке
+    initializeList();
+</script>
+
+</body>
 </html>
